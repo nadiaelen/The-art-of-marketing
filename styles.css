@@ -597,3 +597,51 @@ input[type="search"]:focus, select:focus { border-color: var(--scarlet-muted); }
   .announcement-text { font-size: 13px; }
   .announcement-details { gap: 16px; }
 }
+
+/* ── WINNERS SHOWCASE (home page) ── */
+.winners-showcase { max-width:1200px; margin:0 auto; padding:0 40px 60px; }
+.home-grand {
+  display:grid; grid-template-columns:1fr 1fr; gap:0;
+  border-radius:32px; overflow:hidden;
+  background:linear-gradient(135deg,#7A1010,#B02020);
+  box-shadow:0 24px 80px rgba(122,16,16,.4);
+  margin-bottom:24px; color:#fff;
+}
+.home-grand-img { aspect-ratio:1; overflow:hidden; }
+.home-grand-img img { width:100%; height:100%; object-fit:cover; }
+.home-grand-info { padding:48px 40px; display:flex; flex-direction:column; justify-content:center; }
+.home-grand-label { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,220,200,.8); margin-bottom:16px; }
+.home-grand-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:700; line-height:1.1; margin-bottom:10px; }
+.home-grand-artist { font-size:17px; color:rgba(255,220,200,.85); margin-bottom:6px; }
+.home-grand-score { font-size:14px; color:rgba(255,200,180,.7); font-style:italic; }
+
+.home-winners-strip { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+.home-winner-mini {
+  background:var(--card-bg); backdrop-filter:blur(12px);
+  border:1px solid var(--border); border-radius:20px; overflow:hidden;
+  transition:all .3s ease;
+}
+.home-winner-mini:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(122,16,16,.12); }
+.home-winner-mini-img { aspect-ratio:1; overflow:hidden; background:var(--warm-grey); }
+.home-winner-mini-img img { width:100%; height:100%; object-fit:cover; }
+.home-winner-mini-award { font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--scarlet); padding:12px 12px 4px; }
+.home-winner-mini-title { font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:700; color:var(--text); padding:0 12px 4px; line-height:1.2; }
+.home-winner-mini-artist { font-size:12px; color:var(--muted); padding:0 12px 14px; }
+
+/* ── FEEDBACK BUTTON ── */
+.feedback-btn {
+  position:fixed; bottom:32px; right:32px; z-index:200;
+  background:var(--scarlet-deep); color:#fff;
+  font-size:14px; font-weight:700; font-family:'Inter',sans-serif;
+  padding:12px 22px; border-radius:999px;
+  box-shadow:0 8px 28px rgba(122,16,16,.4);
+  transition:all .2s; text-decoration:none;
+  border:2px solid rgba(255,200,200,.15);
+}
+.feedback-btn:hover { background:var(--scarlet); transform:translateY(-2px); box-shadow:0 12px 36px rgba(122,16,16,.5); }
+
+@media(max-width:768px) {
+  .home-grand { grid-template-columns:1fr; }
+  .home-winners-strip { grid-template-columns:repeat(2,1fr); }
+  .winners-showcase { padding-left:20px; padding-right:20px; }
+}

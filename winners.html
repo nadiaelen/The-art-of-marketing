@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Winners — mARTketing · The Art of Marketing · UNLV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .winners-hero { text-align:center; padding: 100px 40px 60px; max-width:800px; margin:0 auto; }
+    .winners-hero .section-eyebrow { margin-bottom:16px; }
+    .winners-hero h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,8vw,6rem); font-weight:700; color:var(--text); line-height:1; margin-bottom:16px; }
+    .winners-hero p { font-size:18px; color:var(--muted); line-height:1.8; }
+
+    .grand-prize-section { max-width:900px; margin:0 auto; padding:0 40px 60px; }
+    .grand-prize-card {
+      background:linear-gradient(135deg, #7A1010, #B02020);
+      border-radius:32px; overflow:hidden;
+      display:grid; grid-template-columns:1fr 1fr;
+      box-shadow:0 24px 80px rgba(122,16,16,.4);
+      color:#fff;
+    }
+    .grand-prize-img { aspect-ratio:1; overflow:hidden; }
+    .grand-prize-img img { width:100%; height:100%; object-fit:cover; }
+    .grand-prize-info { padding:48px 40px; display:flex; flex-direction:column; justify-content:center; }
+    .grand-prize-label { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,220,200,.8); margin-bottom:16px; }
+    .grand-prize-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3.2rem); font-weight:700; line-height:1.1; margin-bottom:12px; }
+    .grand-prize-artist { font-size:16px; color:rgba(255,220,200,.85); margin-bottom:8px; }
+    .grand-prize-score { font-size:13px; color:rgba(255,200,180,.7); font-style:italic; }
+
+    .category-winners { max-width:1200px; margin:0 auto; padding:0 40px 80px; }
+    .category-winners-title { text-align:center; font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3rem); font-weight:700; color:var(--text); margin-bottom:48px; }
+    .winners-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+    .winner-card {
+      background:var(--card-bg); backdrop-filter:blur(12px);
+      border:1px solid var(--border); border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 8px 32px rgba(122,16,16,.08);
+      transition:all .3s ease;
+    }
+    .winner-card:hover { transform:translateY(-4px); box-shadow:0 16px 48px rgba(122,16,16,.14); }
+    .winner-card-img { aspect-ratio:16/9; overflow:hidden; background:var(--warm-grey); }
+    .winner-card-img img { width:100%; height:100%; object-fit:cover; }
+    .winner-card-body { padding:24px; }
+    .winner-card-award { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--scarlet); margin-bottom:10px; }
+    .winner-card-title { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:700; color:var(--text); margin-bottom:6px; }
+    .winner-card-artist { font-size:14px; color:var(--muted); }
+
+    .popularity-card {
+      max-width:700px; margin:0 auto 80px;
+      background:var(--card-bg); backdrop-filter:blur(12px);
+      border:1px solid var(--border); border-radius:24px;
+      overflow:hidden; display:grid; grid-template-columns:280px 1fr;
+      box-shadow:0 8px 32px rgba(122,16,16,.08);
+    }
+    .popularity-img { overflow:hidden; background:var(--warm-grey); }
+    .popularity-img img { width:100%; height:100%; object-fit:cover; }
+    .popularity-body { padding:32px; display:flex; flex-direction:column; justify-content:center; }
+    .popularity-award { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--scarlet); margin-bottom:10px; }
+    .popularity-title { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:700; color:var(--text); margin-bottom:8px; }
+    .popularity-artist { font-size:15px; color:var(--muted); margin-bottom:12px; }
+    .popularity-votes { font-size:22px; font-weight:700; color:var(--scarlet); }
+
+    .winners-nav { text-align:center; padding:0 40px 60px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+    @media(max-width:768px) {
+      .grand-prize-card { grid-template-columns:1fr; }
+      .winners-grid { grid-template-columns:1fr; }
+      .popularity-card { grid-template-columns:1fr; }
+      .grand-prize-section, .category-winners { padding-left:20px; padding-right:20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">U</div>
+      <div class="brand-wordmark">
+        <svg viewBox="0 0 280 42" xmlns="http://www.w3.org/2000/svg" class="brand-svg">
+          <text x="0" y="32" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="28" fill="#6B5C58">m</text>
+          <text x="22" y="32" font-family="Georgia, serif" font-weight="700" font-style="italic" font-size="34" fill="#B02020">ART</text>
+          <text x="103" y="32" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="28" fill="#6B5C58">keting</text>
+        </svg>
+        <div class="brand-subtitle">UNLV · Lee Business School · First Edition</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="archive.html">Archive</a>
+      <a href="winners.html" style="color:var(--scarlet)">Winners</a>
+    </nav>
+    <a class="btn btn-primary" href="index.html">← Back to site</a>
+  </header>
+
+  <main style="position:relative;z-index:1">
+
+    <div class="winners-hero">
+      <div class="section-eyebrow">First Edition · May 11, 2026</div>
+      <h1>The mARTketing<br><em>Winners</em></h1>
+      <p>Congratulations to the winners of the inaugural edition of the UNLV Marketing Creative Exhibition. The quality and diversity of submissions made judging genuinely difficult — and that was the best problem to have.</p>
+    </div>
+
+    <!-- GRAND PRIZE -->
+    <div class="grand-prize-section">
+      <div class="grand-prize-card">
+        <div class="grand-prize-img">
+          <img src="https://drive.google.com/thumbnail?id=1GYmEjCmU9PdOGtb8-FdqsTIl-nhjPCdb&sz=w800" alt="The Empress" onerror="this.parentElement.style.background='#8B3A2F'">
+        </div>
+        <div class="grand-prize-info">
+          <div class="grand-prize-label">✦ Grand Prize — Highest Overall Score</div>
+          <div class="grand-prize-title">The Empress</div>
+          <div class="grand-prize-artist">Kailey Yutrade · Marketing</div>
+          <div class="grand-prize-score">Score: 4.33 / 5.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY WINNERS -->
+    <div class="category-winners">
+      <h2 class="category-winners-title">Category Winners</h2>
+      <div class="winners-grid">
+
+        <div class="winner-card">
+          <div class="winner-card-img">
+            <img src="https://drive.google.com/thumbnail?id=1GYmEjCmU9PdOGtb8-FdqsTIl-nhjPCdb&sz=w800" alt="The Empress" onerror="this.parentElement.style.background='#C4B8B2'">
+          </div>
+          <div class="winner-card-body">
+            <div class="winner-card-award">Best Traditional Visual Work</div>
+            <div class="winner-card-title">The Empress</div>
+            <div class="winner-card-artist">Kailey Yutrade · Marketing</div>
+          </div>
+        </div>
+
+        <div class="winner-card">
+          <div class="winner-card-img">
+            <img src="https://drive.google.com/thumbnail?id=19x5Rj6yB8Ik3Tx0EJyJKZK7GyE7ZxnZd&sz=w800" alt="Koi Fish T-Shirt" onerror="this.parentElement.style.background='#C4B8B2'">
+          </div>
+          <div class="winner-card-body">
+            <div class="winner-card-award">Best Digital Visual Work</div>
+            <div class="winner-card-title">Koi Fish T-Shirt</div>
+            <div class="winner-card-artist">Anjelo Vigilia · Fine Arts</div>
+          </div>
+        </div>
+
+        <div class="winner-card">
+          <div class="winner-card-img">
+            <img src="https://drive.google.com/thumbnail?id=1IwJECX8rR6tndaBhTM7eFt4BuWI8t-kv&sz=w800" alt="Self-Portraits, 2025" onerror="this.parentElement.style.background='#C4B8B2'">
+          </div>
+          <div class="winner-card-body">
+            <div class="winner-card-award">Best Photography / Collage</div>
+            <div class="winner-card-title">Self-Portraits, 2025</div>
+            <div class="winner-card-artist">Day Munar · Graphic Design</div>
+          </div>
+        </div>
+
+        <div class="winner-card">
+          <div class="winner-card-img">
+            <img src="https://drive.google.com/thumbnail?id=10BhYlNLzFTvVurmOj4te9J7-Zcc-CzFe&sz=w800" alt="Love for the game." onerror="this.parentElement.style.background='#C4B8B2'">
+          </div>
+          <div class="winner-card-body">
+            <div class="winner-card-award">Best Literary Work</div>
+            <div class="winner-card-title">Love for the game.</div>
+            <div class="winner-card-artist">Eric Abarca · Marketing</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- POPULARITY AWARD -->
+    <div style="max-width:1200px;margin:0 auto;padding:0 40px;">
+      <h2 class="category-winners-title" style="margin-bottom:32px">Popularity Award</h2>
+    </div>
+    <div class="popularity-card" style="margin-left:auto;margin-right:auto;">
+      <div class="popularity-img">
+        <img src="https://drive.google.com/thumbnail?id=1ynyc2itA65YLyIfs0QRYz1woprnMZd_Z&sz=w800" alt="LİA" onerror="this.parentElement.style.background='#C4B8B2'">
+      </div>
+      <div class="popularity-body">
+        <div class="popularity-award">♡ Audience Favorite — Most Liked</div>
+        <div class="popularity-title">LİA</div>
+        <div class="popularity-artist">Refia Engin · Computer Engineering</div>
+        <div class="popularity-votes">43 likes</div>
+      </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="winners-nav">
+      <a href="archive.html" class="btn btn-outline">Browse all submissions →</a>
+      <a href="index.html" class="btn btn-primary">Back to home</a>
+    </div>
+
+  </main>
+</body>
+</html>
