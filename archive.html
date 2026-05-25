@@ -78,7 +78,8 @@
     const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Form+Responses+1`;
     const WINNERS = ['The Empress','Koi Fish T-Shirt','Self-Portraits, 2025','Love for the game.','LİA'];
     const COL = { timestamp:0, student:2, major:4, title:6, category:7, description:8, imageUrl:9 };
-    let allSubmissions = [];
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzOEJARetDed_hlfS9W8vT5QUd5p2O6vz2xYyrWuiWVZzqFeNJt4deZGoGD2nQAmGEP9w/exec';
+    let likesMap = {};
     const galleryGrid = document.getElementById('galleryGrid');
     const searchInput = document.getElementById('search');
     const categorySelect = document.getElementById('categoryFilter');
@@ -117,16 +118,26 @@
         category:r[COL.category]||'', description:r[COL.description]||'', imageUrl:r[COL.imageUrl]||''
       }));
     }
+    let allSubmissions = [];
     async function loadSheet() {
       galleryGrid.innerHTML = '<p class="loading-msg">Loading submissions…</p>';
       galleryBadge.textContent = 'Loading…';
       try {
-        const res = await fetch(SHEET_CSV_URL);
+        const [res, likesRes] = await Promise.all([
+          fetch(SHEET_CSV_URL),
+          fetch(`${APPS_SCRIPT_URL}?action=getLikes`).catch(() => null)
+        ]);
         if (!res.ok) throw new Error('Network error');
         const csv = await res.text();
+        if (likesRes && likesRes.ok) likesMap = await likesRes.json();
         allSubmissions = parseCSV(csv);
         galleryBadge.textContent = `${allSubmissions.length} submission${allSubmissions.length!==1?'s':''}`;
         applyFilters();
+      } catch(err) {
+        galleryGrid.innerHTML = '<p class="error-msg">⚠️ Could not load submissions. Please refresh.</p>';
+        galleryBadge.textContent = 'Error';
+      }
+    }
       } catch(err) {
         galleryGrid.innerHTML = '<p class="error-msg">⚠️ Could not load submissions. Please refresh.</p>';
         galleryBadge.textContent = 'Error';
@@ -143,7 +154,10 @@
           <h3>${escHtml(truncate(item.title,80))}</h3>
           <p class="student">${escHtml(item.student)}${item.major?' · '+escHtml(item.major):''}</p>
           <p class="desc">${escHtml(truncate(item.description,300))}</p>
-          ${item.timestamp?`<div class="footer"><span>Submitted ${formatDate(item.timestamp)}</span></div>`:''}
+          <div class="footer">
+            ${item.timestamp?`<span>Submitted ${formatDate(item.timestamp)}</span>`:'<span></span>'}
+            <span class="frozen-likes">♡ ${likesMap[item.title.trim()] || 0}</span>
+          </div>
         </article>`;
       }).join('');
     }
