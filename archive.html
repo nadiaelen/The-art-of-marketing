@@ -138,11 +138,6 @@
         galleryBadge.textContent = 'Error';
       }
     }
-      } catch(err) {
-        galleryGrid.innerHTML = '<p class="error-msg">⚠️ Could not load submissions. Please refresh.</p>';
-        galleryBadge.textContent = 'Error';
-      }
-    }
     function render(items) {
       if (!items.length) { galleryGrid.innerHTML='<p class="empty-msg">No submissions match your search.</p>'; return; }
       galleryGrid.innerHTML = items.map((item,i) => {
