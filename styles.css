@@ -606,9 +606,10 @@ input[type="search"]:focus, select:focus { border-color: var(--scarlet-muted); }
   background:linear-gradient(135deg,#7A1010,#B02020);
   box-shadow:0 24px 80px rgba(122,16,16,.4);
   margin-bottom:24px; color:#fff;
+  max-width:900px; margin-left:auto; margin-right:auto; margin-bottom:24px;
 }
-.home-grand-img { aspect-ratio:1; overflow:hidden; }
-.home-grand-img img { width:100%; height:100%; object-fit:cover; }
+.home-grand-img { overflow:hidden; max-height:420px; }
+.home-grand-img img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; }
 .home-grand-info { padding:48px 40px; display:flex; flex-direction:column; justify-content:center; }
 .home-grand-label { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,220,200,.8); margin-bottom:16px; }
 .home-grand-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:700; line-height:1.1; margin-bottom:10px; }
@@ -644,4 +645,11 @@ input[type="search"]:focus, select:focus { border-color: var(--scarlet-muted); }
   .home-grand { grid-template-columns:1fr; }
   .home-winners-strip { grid-template-columns:repeat(2,1fr); }
   .winners-showcase { padding-left:20px; padding-right:20px; }
+}
+
+/* ── Frozen like count (archive) ── */
+.frozen-likes {
+  font-size: 13px; color: var(--muted);
+  font-weight: 600; display: inline-flex;
+  align-items: center; gap: 5px;
 }
