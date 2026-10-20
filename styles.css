@@ -653,3 +653,121 @@ input[type="search"]:focus, select:focus { border-color: var(--scarlet-muted); }
   font-weight: 600; display: inline-flex;
   align-items: center; gap: 5px;
 }
+
+/* ═══════════════════════════════════════════════════
+   SECOND EDITION CALENDAR + THE CREATIVE BRIEF WORKSHOP
+   ═══════════════════════════════════════════════════ */
+
+/* Calendar strip under the countdown card */
+.cb-timeline {
+  list-style: none;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  margin-top: 28px;
+}
+.cb-step {
+  display: flex; flex-direction: column; gap: 6px;
+  background: var(--card-bg); backdrop-filter: blur(12px);
+  border: 1px solid var(--border); border-radius: 20px;
+  padding: 22px 22px 20px;
+  transition: border-color .3s, box-shadow .3s;
+}
+.cb-step-num {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic; font-weight: 700; font-size: 26px;
+  color: var(--scarlet); line-height: 1;
+}
+.cb-step-date {
+  font-size: 13px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted);
+}
+.cb-step-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.2;
+}
+.cb-step.is-next {
+  border-color: var(--scarlet-muted);
+  box-shadow: 0 10px 36px rgba(122,16,16,.16);
+}
+.cb-step.is-next .cb-step-date { color: var(--scarlet); }
+.cb-step.is-past { opacity: .5; }
+
+/* Workshop section */
+.cb-section { padding-top: 40px; }
+.cb-grid {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 48px; align-items: start;
+}
+.cb-main { min-width: 0; }
+.cb-section .section-title em { color: var(--scarlet); font-style: italic; }
+.cb-lede {
+  font-size: 19px; line-height: 1.8; color: var(--muted);
+  max-width: 620px; margin-bottom: 36px;
+}
+.cb-parts { display: flex; flex-direction: column; gap: 24px; margin-bottom: 32px; }
+.cb-part { display: flex; gap: 20px; align-items: flex-start; }
+.cb-part-num {
+  flex: 0 0 44px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic; font-weight: 700; font-size: 30px;
+  color: var(--scarlet); line-height: 1.1; text-align: center;
+}
+.cb-part h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px; font-weight: 700; color: var(--text); margin-bottom: 4px;
+}
+.cb-part p { font-size: 17px; line-height: 1.65; color: var(--muted); max-width: 540px; }
+.cb-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.cb-tags span {
+  font-size: 13px; font-weight: 600; letter-spacing: .04em;
+  padding: 7px 14px; border-radius: 999px;
+  background: rgba(255,255,255,.6); border: 1px solid var(--border);
+  color: var(--grey-deep);
+}
+
+/* Details card */
+.cb-card {
+  position: sticky; top: 110px;
+  background: var(--card-bg); backdrop-filter: blur(14px);
+  border: 1px solid var(--border); border-radius: 28px;
+  padding: 36px 32px;
+  box-shadow: 0 16px 56px rgba(122,16,16,.12);
+}
+.cb-card-label {
+  font-size: 12px; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--scarlet); margin-bottom: 14px;
+}
+.cb-card-day {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic; font-size: 28px; color: var(--scarlet); line-height: 1;
+}
+.cb-card-date {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 40px; font-weight: 700; color: var(--text);
+  line-height: 1.05; margin-bottom: 24px;
+}
+.cb-details { display: flex; flex-direction: column; margin-bottom: 26px; }
+.cb-details div {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px;
+  padding: 12px 0; border-top: 1px solid var(--border);
+}
+.cb-details dt {
+  font-size: 12px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); padding-top: 3px;
+}
+.cb-details dd { font-size: 16px; color: var(--text); line-height: 1.5; }
+.cb-rsvp { width: 100%; justify-content: center; }
+.cb-card-note { font-size: 14px; color: var(--muted); margin-top: 14px; text-align: center; }
+.cb-card-note strong { color: var(--scarlet-deep); }
+
+@media (max-width: 1100px) {
+  .cb-timeline { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .cb-grid { grid-template-columns: 1fr; gap: 36px; }
+  .cb-card { position: static; }
+}
+@media (max-width: 520px) {
+  .cb-timeline { grid-template-columns: 1fr; }
+  .cb-card { padding: 28px 22px; }
+  .cb-card-date { font-size: 34px; }
+}

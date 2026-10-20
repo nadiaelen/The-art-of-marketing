@@ -255,8 +255,10 @@ function applyFilters() {
   render(results);
 }
 
-searchInput.addEventListener('input', applyFilters);
-categorySelect.addEventListener('change', applyFilters);
+// The home page has no search box or category filter; guard so the
+// rest of the script (countdown, likes) still runs there.
+if (searchInput)    searchInput.addEventListener('input', applyFilters);
+if (categorySelect) categorySelect.addEventListener('change', applyFilters);
 
 // ============================================================
 //  HELPERS
@@ -322,35 +324,58 @@ async function likeWork(btn, title) {
 // ============================================================
 //  DEADLINE COUNTDOWN
 // ============================================================
+// Second Edition calendar. The countdown always targets the next
+// milestone that hasn't happened yet, so it never needs editing mid-year.
+// Times are Las Vegas local (PST -08:00 until Mar 14 2027, then PDT -07:00).
+const MILESTONES = [
+  { at: '2026-11-19T00:00:00-08:00', label: 'Second Edition · Next Up',      date: 'November 19', sub: 'The Creative Brief workshop · Thursday, November 19, 2026' },
+  { at: '2026-12-10T00:00:00-08:00', label: 'Second Edition · Submissions Open', date: 'December 10', sub: 'Thursday, December 10, 2026 · Deadline March 15, 2027' },
+  { at: '2027-03-15T23:59:59-07:00', label: 'Second Edition · Submissions Close', date: 'March 15',    sub: 'Monday, March 15, 2027 at 11:59 PM' },
+  { at: '2027-04-01T00:00:00-07:00', label: 'Second Edition · Awards Ceremony',   date: 'April 1',     sub: 'Thursday, April 1, 2027' }
+];
+const SUBMISSION_DEADLINE = new Date('2027-03-15T23:59:59-07:00');
+
 function updateCountdown() {
   const counter = document.getElementById('deadlineCounter');
-  const panel   = document.querySelector('.deadline-inner');
   if (!counter) return;
-  const deadline = new Date('2026-09-01T00:00:00');
   const now = new Date();
-  const diff = deadline - now;
 
-  if (diff <= 0) {
-    // Submissions closed — update panel and disable all submit buttons
-    if (panel) {
-      panel.style.background = 'linear-gradient(135deg,#555,#333)';
-      panel.style.borderColor = '#666';
-      panel.style.animation = 'none';
-    }
-    const dateEl = document.querySelector('.deadline-date');
-    const subEl  = document.querySelector('.deadline-sub');
-    if (dateEl) dateEl.textContent = 'Closed';
-    if (subEl)  subEl.textContent  = 'Submissions are no longer accepted';
-    counter.innerHTML = '';
+  // Highlight past / next steps in the calendar strip
+  let nextFound = false;
+  document.querySelectorAll('.cb-step').forEach(step => {
+    const t = new Date(step.dataset.date);
+    step.classList.toggle('is-past', t <= now);
+    const isNext = !nextFound && t > now;
+    step.classList.toggle('is-next', isNext);
+    if (isNext) nextFound = true;
+  });
 
-    // Disable all submit buttons
+  // After the deadline, disable any submission-form links on the page
+  if (now >= SUBMISSION_DEADLINE) {
     document.querySelectorAll('a[href*="viewform"]').forEach(btn => {
       btn.style.pointerEvents = 'none';
       btn.style.opacity = '0.4';
       btn.title = 'Submissions are closed';
     });
+  }
+
+  const next = MILESTONES.find(m => new Date(m.at) > now);
+  const labelEl = document.querySelector('.deadline-label');
+  const dateEl  = document.querySelector('.deadline-date');
+  const subEl   = document.querySelector('.deadline-sub');
+
+  if (!next) {
+    if (labelEl) labelEl.textContent = 'Second Edition';
+    if (dateEl)  dateEl.textContent  = 'Thank you';
+    if (subEl)   subEl.textContent   = 'The Second Edition is complete. See you next year.';
+    counter.innerHTML = '';
     return;
   }
+
+  if (labelEl) labelEl.textContent = next.label;
+  if (dateEl)  dateEl.textContent  = next.date;
+  if (subEl)   subEl.textContent   = next.sub;
+  const diff = new Date(next.at) - now;
 
   const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
   const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -375,6 +400,6 @@ function filterCategory(cat) {
 // ============================================================
 //  INIT
 // ============================================================
-loadSheet();
+if (galleryGrid) loadSheet();   // only pages with a gallery need the sheet
 updateCountdown();
 setInterval(updateCountdown, 1000);

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>mARTketing — The Art of Marketing · UNLV</title>
-  <meta name="description" content="UNLV Marketing Creative Exhibition — First Edition Winners & Second Edition Coming Soon" />
+  <meta name="description" content="mARTketing at UNLV — First Edition winners, The Creative Brief workshop (Nov 19, 2026), and Second Edition submissions opening December 10, 2026" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,9 +36,10 @@
       <a href="winners.html">Winners</a>
       <a href="archive.html">Archive</a>
       <a href="#next-edition">Second Edition</a>
+      <a href="#workshop">Workshop</a>
       <a href="#team">Team</a>
     </nav>
-    <a class="btn btn-primary" href="winners.html">View Winners</a>
+    <a class="btn btn-primary" href="#workshop">Join the Workshop</a>
   </header>
 
   <main>
@@ -134,13 +135,101 @@
     <!-- ═══ NEXT EDITION COUNTDOWN ═══ -->
     <section class="deadline-section" id="next-edition">
       <div class="deadline-card">
-        <div class="deadline-label">Second Edition — Submissions Open</div>
-        <div class="deadline-date">September 1, 2026</div>
-        <div class="deadline-sub">Submissions close March 30, 2027</div>
+        <!-- Label, date and sub-line are filled in by script.js from the
+             Second Edition calendar; the text below is the fallback. -->
+        <div class="deadline-label">Second Edition · Next Up</div>
+        <div class="deadline-date">November 19</div>
+        <div class="deadline-sub">The Creative Brief workshop · Thursday, November 19, 2026</div>
         <div class="deadline-counter" id="deadlineCounter"></div>
         <p style="margin-top:24px;color:rgba(255,210,210,.75);font-size:15px;font-style:italic">
-          Stay creative. The next edition is coming.
+          Open to every UNLV student, any major.
         </p>
+      </div>
+
+      <!-- Second Edition calendar -->
+      <ol class="cb-timeline" aria-label="Second Edition calendar">
+        <li class="cb-step" data-date="2026-11-19T00:00:00-08:00">
+          <span class="cb-step-num">I</span>
+          <span class="cb-step-date">Thu · Nov 19, 2026</span>
+          <span class="cb-step-name">The Creative Brief workshop</span>
+        </li>
+        <li class="cb-step" data-date="2026-12-10T00:00:00-08:00">
+          <span class="cb-step-num">II</span>
+          <span class="cb-step-date">Thu · Dec 10, 2026</span>
+          <span class="cb-step-name">Submissions open</span>
+        </li>
+        <li class="cb-step" data-date="2027-03-15T23:59:59-07:00">
+          <span class="cb-step-num">III</span>
+          <span class="cb-step-date">Mon · Mar 15, 2027</span>
+          <span class="cb-step-name">Submission deadline</span>
+        </li>
+        <li class="cb-step" data-date="2027-04-01T00:00:00-07:00">
+          <span class="cb-step-num">IV</span>
+          <span class="cb-step-date">Thu · Apr 1, 2027</span>
+          <span class="cb-step-name">Awards ceremony</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ═══ THE CREATIVE BRIEF WORKSHOP ═══ -->
+    <section class="cb-section" id="workshop">
+      <div class="cb-grid">
+        <div class="cb-main">
+          <div class="section-eyebrow">Free Workshop · Open to All UNLV Students</div>
+          <h2 class="section-title">The Creative <em>Brief</em></h2>
+          <p class="cb-lede">
+            Every campaign starts as an idea someone had to draw, write, or photograph.
+            Spend an afternoon with faculty from the Lee Business School and the College of Fine Arts
+            and find out where creativity actually lives in marketing. Leave with a concept you can
+            submit to the Second Edition.
+          </p>
+
+          <div class="cb-parts">
+            <div class="cb-part">
+              <span class="cb-part-num">I</span>
+              <div>
+                <h3>The talk</h3>
+                <p>How brands turn art into meaning: campaigns, visual identity, packaging, and storytelling, with examples from First Edition winners.</p>
+              </div>
+            </div>
+            <div class="cb-part">
+              <span class="cb-part-num">II</span>
+              <div>
+                <h3>The studio</h3>
+                <p>Sketch, write, or plan a concept and get feedback on the spot. Business students and artists work side by side.</p>
+              </div>
+            </div>
+            <div class="cb-part">
+              <span class="cb-part-num">III</span>
+              <div>
+                <h3>Find a collaborator</h3>
+                <p>Have an idea but not the technique? Have the technique but not the idea? Meet someone from the other side of campus and team up.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cb-tags">
+            <span>Marketing &amp; Business</span>
+            <span>Fine Arts &amp; Design</span>
+            <span>Film &amp; Photography</span>
+            <span>Writers</span>
+            <span>Any major</span>
+          </div>
+        </div>
+
+        <aside class="cb-card" aria-label="Workshop details">
+          <div class="cb-card-label">Save the date</div>
+          <div class="cb-card-day">Thursday</div>
+          <div class="cb-card-date">November 19, 2026</div>
+          <dl class="cb-details">
+            <div><dt>Time</dt><dd>Announced soon</dd></div>
+            <div><dt>Location</dt><dd>UNLV campus · room announced soon</dd></div>
+            <div><dt>Cost</dt><dd>Free</dd></div>
+            <div><dt>Hosted by</dt><dd>Lee Business School &amp; College of Fine Arts</dd></div>
+          </dl>
+          <a class="btn btn-primary cb-rsvp" href="mailto:mib@unlv.edu?subject=Creative%20Brief%20RSVP&amp;body=Name%3A%20%0AMajor%3A%20">Save my seat</a>
+          <p class="cb-card-note">Or email <strong>mib@unlv.edu</strong> with your name and major.</p>
+        </aside>
       </div>
     </section>
 
@@ -149,7 +238,7 @@
       <div class="section-eyebrow">First Edition · 2026</div>
       <h2 class="section-title">Browse the Full Archive</h2>
       <p style="font-size:17px;color:var(--muted);line-height:1.8;margin-bottom:32px">
-        All 30 submissions from the inaugural edition are permanently archived and available to explore, search, and share.
+        All 34 submissions from the inaugural edition are permanently archived and available to explore, search, and share.
       </p>
       <a href="archive.html" class="btn btn-primary" style="font-size:16px;padding:16px 36px">Explore the Archive →</a>
     </section>
