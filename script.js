@@ -3,7 +3,8 @@
 // ============================================================
 // Second Edition sheet (the First Edition archive page has its own settings)
 const SHEET_ID = '1ve1PigKe8-M4KxTfW243aORR9b4cPZfMtijwcPulDUA';
-const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Form_Responses`;
+// Tab picked by its ID (gid) so renaming the tab can't break the gallery
+const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=2073722506`;
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw0QIz2_ctF9sgYQpBmNjZS_QOzybxKKIdD5Ra-txOUb9lv1_tBLpifdfN8m8JupHKkrg/exec';
 const LIKED_KEY = 'likedWorks_2e'; // separate from First Edition likes
 // Like buttons appear only once the likes script link is filled in above
