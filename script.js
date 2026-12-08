@@ -417,6 +417,15 @@ function filterCategory(cat) {
 // ============================================================
 //  INIT
 // ============================================================
+// "Copy link" next to the QR code
+const copyBtn = document.getElementById('copyFormLink');
+if (copyBtn) copyBtn.addEventListener('click', async () => {
+  const link = copyBtn.dataset.link;
+  try { await navigator.clipboard.writeText(link); copyBtn.textContent = 'Copied!'; }
+  catch { window.prompt('Copy this link:', link); return; }
+  setTimeout(() => { copyBtn.textContent = 'Copy link'; }, 2000);
+});
+
 if (galleryGrid) loadSheet();   // only pages with a gallery need the sheet
 updateCountdown();
 setInterval(updateCountdown, 1000);
