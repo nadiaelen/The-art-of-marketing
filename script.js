@@ -1,9 +1,13 @@
 // ============================================================
 //  CONFIGURATION
 // ============================================================
-const SHEET_ID = '1CTXoFgH1b77PzIj4qog5-T0R5C0sNLTENA4WJUxfpGs';
-const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Form+Responses+1`;
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzOEJARetDed_hlfS9W8vT5QUd5p2O6vz2xYyrWuiWVZzqFeNJt4deZGoGD2nQAmGEP9w/exec';
+// Second Edition sheet (the First Edition archive page has its own settings)
+const SHEET_ID = '1ve1PigKe8-M4KxTfW243aORR9b4cPZfMtijwcPulDUA';
+const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Form_Responses`;
+const APPS_SCRIPT_URL = 'APPS_SCRIPT_LINK';
+const LIKED_KEY = 'likedWorks_2e'; // separate from First Edition likes
+// Like buttons appear only once the likes script link is filled in above
+const LIKES_ON = APPS_SCRIPT_URL.startsWith('https://');
 
 // ============================================================
 //  COLUMN MAP — adjust numbers to match your Sheet column order
@@ -47,18 +51,22 @@ async function loadSheet() {
   try {
     const [res, likesRes] = await Promise.all([
       fetch(SHEET_CSV_URL),
-      fetch(`${APPS_SCRIPT_URL}?action=getLikes`).catch(() => null)
+      LIKES_ON ? fetch(`${APPS_SCRIPT_URL}?action=getLikes`).catch(() => null) : null
     ]);
     if (!res.ok) throw new Error('Network error');
     const csv = await res.text();
     if (likesRes && likesRes.ok) {
       likesMap = await likesRes.json();
     }
+    // Faculty works sit in the same gallery, tagged "Faculty".
+    // They can be liked but are not judged and not eligible for awards.
     allSubmissions = parseCSV(csv);
 
     const count = allSubmissions.length;
     if (statCount)    statCount.textContent    = count;
-    if (galleryBadge) galleryBadge.textContent = `${count} submission${count !== 1 ? 's' : ''}`;
+    const fac = allSubmissions.filter(i => i.faculty).length;
+    if (galleryBadge) galleryBadge.textContent =
+      `${count} work${count !== 1 ? 's' : ''}` + (fac ? ` · ${fac} by faculty` : '');
 
     populateFeatured();
     populateLiked();
@@ -115,6 +123,7 @@ function parseCSV(csv) {
       timestamp:   r[COL.timestamp]   || '',
       student:     r[COL.student]     || 'Anonymous',
       major:       r[COL.major]       || '',
+      faculty:     /faculty/i.test(r[COL.year] || ''),
       title:       r[COL.title]       || 'Untitled',
       category:    r[COL.category]    || 'Uncategorized',
       description: r[COL.description] || '',
@@ -148,7 +157,7 @@ function openModal(index) {
     imgWrap.style.display = 'none';
   }
 
-  tag.textContent     = item.category.split('(')[0].trim();
+  tag.textContent     = (item.faculty ? 'Faculty · ' : '') + item.category.split('(')[0].trim();
   title.textContent   = item.title;
   student.textContent = item.student + (item.major ? ' · ' + item.major : '');
   desc.textContent    = item.description;
@@ -178,7 +187,9 @@ function truncate(str, max) {
 
 function render(items) {
   if (items.length === 0) {
-    galleryGrid.innerHTML = '<p class="empty-msg">No submissions match your search.</p>';
+    galleryGrid.innerHTML = allSubmissions.length === 0
+      ? '<p class="empty-msg">No works yet. Submissions open Thursday, December 10, 2026. Yours could be the first.</p>'
+      : '<p class="empty-msg">No submissions match your search.</p>';
     return;
   }
 
@@ -192,6 +203,7 @@ function render(items) {
     <article class="gallery-item" onclick="openModal(${index})">
       ${item.imageUrl ? `<div class="gallery-img"><img src="${escHtml(driveUrl(item.imageUrl))}" alt="${safeTitle}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>` : ''}
       <div class="tags">
+        ${item.faculty ? '<span class="tag tag-faculty" title="Faculty Showcase: not judged, not eligible for awards">Faculty</span>' : ''}
         <span class="tag">${escHtml(item.category.split('(')[0].trim())}</span>
       </div>
       <h3>${safeTitle}</h3>
@@ -199,11 +211,11 @@ function render(items) {
       <p class="desc">${safeDesc}</p>
       <div class="footer" onclick="event.stopPropagation()">
         ${item.timestamp ? `<span>Submitted ${formatDate(item.timestamp)}</span>` : '<span></span>'}
-        <button class="like-btn ${alreadyLiked ? 'liked' : ''}"
+        ${!LIKES_ON ? '' : `<button class="like-btn ${alreadyLiked ? 'liked' : ''}"
           ${alreadyLiked ? 'disabled title="You already liked this"' : ''}
           onclick="likeWork(this, '${escHtml(item.title).replace(/'/g, "\\'")}')">
           ♡ <span class="like-count">${likesMap[item.title] || 0}</span>
-        </button>
+        </button>`}
       </div>
     </article>`;
   }).join('');
@@ -249,7 +261,11 @@ function applyFilters() {
 
   const results = allSubmissions.filter(item => {
     const text = `${item.title} ${item.student} ${item.major} ${item.category} ${item.description}`.toLowerCase();
-    return (!q || text.includes(q)) && (cat === 'All' || item.category === cat);
+    // Match on the category's first word, so the filter keeps working
+    // even if the form's category wording changes slightly
+    const catOk = cat === 'All' ||
+      (cat === 'Faculty' ? item.faculty : item.category.toLowerCase().includes(cat.toLowerCase()));
+    return (!q || text.includes(q)) && catOk;
   });
 
   render(results);
@@ -288,12 +304,12 @@ function formatDate(ts) {
 //  LIKES
 // ============================================================
 function getLiked() {
-  try { return JSON.parse(localStorage.getItem('likedWorks') || '[]'); }
+  try { return JSON.parse(localStorage.getItem(LIKED_KEY) || '[]'); }
   catch { return []; }
 }
 
 function saveLiked(liked) {
-  try { localStorage.setItem('likedWorks', JSON.stringify(liked)); }
+  try { localStorage.setItem(LIKED_KEY, JSON.stringify(liked)); }
   catch {}
 }
 

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Gallery · Second Edition — mARTketing · UNLV</title>
+  <meta name="description" content="Live gallery of mARTketing Second Edition submissions. Like your favorites: the most-liked work wins the Popularity Award."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .gallery-hero { text-align:center; padding:100px 40px 48px; max-width:820px; margin:0 auto; }
+    .gallery-hero h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.8rem,7vw,5.5rem); font-weight:700; color:var(--text); line-height:1.05; margin-bottom:16px; }
+    .gallery-hero h1 em { color:var(--scarlet); }
+    .gallery-hero p { font-size:18px; color:var(--muted); line-height:1.8; margin-bottom:24px; }
+    .gallery-hero-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .live-note { display:inline-block; background:rgba(176,32,32,.08); color:var(--scarlet); font-size:13px; font-weight:700; padding:8px 16px; border-radius:999px; margin-top:20px; }
+    .gallery-wrap { max-width:1200px; margin:0 auto; padding:0 40px 80px; }
+    .gallery-controls-row { display:flex; gap:12px; margin-bottom:32px; flex-wrap:wrap; align-items:center; justify-content:center; }
+    .badge { font-size:13px; font-weight:700; color:var(--muted); }
+    .tag-faculty { background:var(--grey-dark); color:#fff; }
+    @media (max-width:1100px) { .gallery-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:768px) {
+      .gallery-hero { padding:80px 20px 36px; }
+      .gallery-wrap { padding:0 20px 60px; }
+      .gallery-grid { grid-template-columns:1fr; }
+      input[type="search"] { min-width:0; width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">U</div>
+      <div class="brand-wordmark">
+        <svg viewBox="0 0 280 42" xmlns="http://www.w3.org/2000/svg" class="brand-svg">
+          <text x="0" y="32" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="28" fill="#6B5C58">m</text>
+          <text x="22" y="32" font-family="Georgia, serif" font-weight="700" font-style="italic" font-size="34" fill="#B02020">ART</text>
+          <text x="103" y="32" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="28" fill="#6B5C58">keting</text>
+        </svg>
+        <div class="brand-subtitle">UNLV · Lee Business School · Second Edition</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="gallery.html" style="color:var(--scarlet)">Gallery</a>
+      <a href="winners.html">2026 Winners</a>
+      <a href="archive.html">Archive</a>
+    </nav>
+    <a class="btn btn-primary" href="https://docs.google.com/forms/d/1tIDZMzsKELO_REYtLeTW0PsXkvIzW7DAOh8fLKKCFQw/viewform" target="_blank" rel="noopener">Submit Your Work</a>
+  </header>
+
+  <main style="position:relative;z-index:1">
+
+    <div class="gallery-hero">
+      <div class="section-eyebrow">Live Gallery · Second Edition · 2026–2027</div>
+      <h1>This year's <em>works</em></h1>
+      <p>Every Second Edition entry appears here as it's submitted. Tap a work to see it in full, and like your favorites. The most-liked student work wins the Popularity Award. Works tagged <strong>Faculty</strong> are part of the Faculty Showcase and are not judged.</p>
+      <div class="gallery-hero-actions">
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/1tIDZMzsKELO_REYtLeTW0PsXkvIzW7DAOh8fLKKCFQw/viewform" target="_blank" rel="noopener">Submit Your Work</a>
+        <a class="btn btn-outline" href="mARTketing_Regulations_Second_Edition.docx">Read the Rules</a>
+      </div>
+      <span class="live-note">One like per work · Voting closes Monday, March 15, 2027</span>
+    </div>
+
+    <div class="gallery-wrap">
+      <div class="gallery-controls-row">
+        <input id="search" type="search" placeholder="Search titles, students, ideas..." aria-label="Search the gallery"/>
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="All">All categories</option>
+          <option value="Traditional">Traditional Visual Work</option>
+          <option value="Digital">Digital Visual Work</option>
+          <option value="Photograph">Photography / Collage</option>
+          <option value="Literary">Literary Work</option>
+          <option value="Faculty">Faculty Showcase</option>
+        </select>
+        <button class="btn btn-outline-sm" onclick="loadSheet()">↻ Refresh</button>
+        <span class="badge" id="galleryBadge">Loading…</span>
+      </div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </div>
+
+  </main>
+
+  <div id="modal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      <div id="modalImage" class="modal-img-wrap"></div>
+      <div class="modal-body">
+        <div id="modalTag" class="tag" style="margin-bottom:16px"></div>
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <p id="modalStudent" class="modal-student"></p>
+        <p id="modalDesc" class="modal-desc"></p>
+        <p id="modalDate" class="modal-date"></p>
+      </div>
+    </div>
+  </div>
+
+  <a href="mailto:mib@unlv.edu?subject=mARTketing Feedback" class="feedback-btn" title="Send feedback">Feedback</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
